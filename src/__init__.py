@@ -1,0 +1,1 @@
+"""Illini ScoutBoard package."""
