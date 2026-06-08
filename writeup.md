@@ -3,7 +3,7 @@
 ## The problem
 Game-week opponent prep is fragmented. A staffer pulls efficiency from one site,
 four factors from another, shooting splits from a third, and player usage from a
-fourth — then mentally fuses it into "here's how we attack them." That synthesis
+fourth and then mentally fuses it into "here's how we attack them." That synthesis
 is slow, hard to standardize across a 30+ game season, and lives in one person's
 head. ScoutBoard turns that synthesis into a repeatable, one-screen product.
 
@@ -16,8 +16,8 @@ Select Illinois and an opponent. You get:
 - An **opponent watchlist** of the players who drive their efficiency.
 
 ## What data it uses
-Free, public sources only — BartTorvik, Sports Reference (College Basketball),
-NCAA public stats, Basketball Reference. **No paid KenPom, no paywall bypassing.**
+Free, public sources only like BartTorvik, Sports Reference (College Basketball),
+NCAA public stats, Basketball Reference. **No paid data, no paywall bypassing.**
 The app ships with three load paths: a CSV upload (the dependable path for real
 numbers), a best-effort live BartTorvik pull, and built-in sample data so it
 always runs in a meeting even with no Wi-Fi.
@@ -26,13 +26,13 @@ always runs in a meeting even with no Wi-Fi.
 - **Python + Streamlit** for a fast, shareable local app.
 - **pandas / numpy** for data handling.
 - **scikit-learn** (`StandardScaler`) to standardize every metric against the
-  loaded field of teams — so "good" is defined by this season's data, not by
+  loaded field of teams so "good" is defined by this season's data, not by
   arbitrary thresholds.
 - **plotly** for the gauge, grouped bars, and four-factor radar.
-- Clean module separation: data → features → model → visualization.
+- Clean module separation: data -> features -> model -> visualization.
 
 The scoring model is deliberately transparent. The backbone (65%) is the
-difference in adjusted efficiency margin — the single best public predictor of
+difference in adjusted efficiency margin which is the single best public predictor of
 who wins. The remaining 35% is the four-factor *style* matchup, weighted the
 classic way (Shooting .40, Turnovers .25, Rebounding .20, Free Throws .15),
 scoring both ends of the floor. Every component contribution is shown in points,
@@ -41,7 +41,7 @@ so the staff can audit the number instead of trusting it blindly.
 ## Why it's useful to a GM / coaching staff
 - **Speed**: replaces an hour of tab-juggling with a 30-second read.
 - **Standardization**: every opponent is scouted the same way, all season.
-- **Interpretability**: the score comes with its own explanation — coaches can
+- **Interpretability**: the score comes with its own explanation and coaches can
   defend or override it because they can see the inputs.
 - **Actionability**: it ends on bullets a staff can put on a scouting card, not
   just numbers.
@@ -59,7 +59,7 @@ so the staff can audit the number instead of trusting it blindly.
 5. **In-game reference**: keep the four-factor read handy for adjustments.
 
 ## Honest limitations
-- It's a tempo-free, season-aggregate view — it doesn't capture lineup-specific
+- It's a tempo-free, season-aggregate view but it doesn't capture lineup-specific
   matchups, injuries, or recent form unless your data reflects them.
 - Live scraping is unreliable by design (Cloudflare); CSV is the trustworthy path.
 - It's decision *support*. Film and coaching judgment still own the final call.

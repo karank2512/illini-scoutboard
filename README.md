@@ -2,8 +2,8 @@
 
 A Streamlit scouting app for the Illinois Men's Basketball staff. Pick Illinois
 and an opponent, and get a four-factor comparison, a transparent **Matchup
-Advantage Score (−100 → +100)**, plain-English game-plan bullets, and an
-opponent player watchlist — all from free/public college basketball data.
+Advantage Score (−100 -> +100)**, plain-English game-plan bullets, and an
+opponent player watchlist, all from free/public college basketball data.
 
 > The model is intentionally **interpretable**: a weighted blend of adjusted
 > efficiency margin and Dean Oliver's four factors. No black box.
@@ -27,21 +27,19 @@ streamlit run app.py
 Open the local URL Streamlit prints (usually http://localhost:8501).
 
 ## Data sources (all free / public)
-- **BartTorvik** (`barttorvik.com`) — tempo-free team stats & four factors.
-- **Sports Reference – College Basketball** — team/player box stats.
-- **NCAA public stats** — official team stats.
-- **Basketball Reference** — where applicable.
-
-This app does **not** use paid KenPom data and does **not** bypass paywalls.
+- **BartTorvik** (`barttorvik.com`) - tempo-free team stats & four factors.
+- **Sports Reference - College Basketball** - team/player box stats.
+- **NCAA public stats** - official team stats.
+- **Basketball Reference** - where applicable.
 
 ### Three ways to load data
-1. **Sample data (default)** — illustrative placeholders so the app runs offline.
-2. **Live BartTorvik** — best-effort pull of `trank.php?year=YYYY&csv=1`.
+1. **Sample data (default)** - illustrative placeholders so the app runs offline.
+2. **Live BartTorvik** - best-effort pull of `trank.php?year=YYYY&csv=1`.
    BartTorvik sits behind Cloudflare browser verification and its CSV column
    order is **unofficial**, so the loader validates the result and falls back
    to sample data if anything looks off. Treat this as a convenience, not a
    guarantee.
-3. **Upload CSV (recommended for real numbers)** — fully under your control.
+3. **Upload CSV (recommended for real numbers)** - fully under your control.
 
 ### CSV schema (team pool)
 One row per team. Required: `team`. Recommended: `conf` + the columns below.
@@ -87,7 +85,7 @@ Each metric is standardized into a **z-score relative to the loaded pool**
 (scikit-learn `StandardScaler`). The headline score is
 `25 × (0.65 × efficiency_edge + 0.35 × weighted_four_factor_edge)`, clamped to
 [−100, +100]. The four-factor term weights Shooting 0.40, Turnovers 0.25,
-Rebounding 0.20, Free Throws 0.15, scoring both Illinois-offense-vs-opponent-
+Rebounding 0.20, Free Throws 0.15, scoring both Illinoi-offense-vs-opponent-
 defense and Illinois-defense-vs-opponent-offense. Recommendations are generated
 from the largest positive edges (attack) and largest negative edges (risk).
 
