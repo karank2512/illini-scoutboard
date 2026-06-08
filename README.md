@@ -1,4 +1,4 @@
-# Illini ScoutBoard — Opponent Prep & Player Matchup Intelligence
+# Illini ScoutBoard - Opponent Prep & Player Matchup Intelligence
 
 A Streamlit scouting app for the Illinois Men's Basketball staff. Pick Illinois
 and an opponent, and get a four-factor comparison, a transparent **Matchup

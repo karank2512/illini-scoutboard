@@ -1,4 +1,4 @@
-# Illini ScoutBoard — Coaching-Facing Write-Up
+# Illini ScoutBoard - Coaching-Facing Write-Up
 
 ## The problem
 Game-week opponent prep is fragmented. A staffer pulls efficiency from one site,
